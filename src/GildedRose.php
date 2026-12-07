@@ -6,6 +6,7 @@ namespace GildedRose;
 
 use GildedRose\Updater\AgedBrieUpdater;
 use GildedRose\Updater\BackstagePassUpdater;
+use GildedRose\Updater\ConjuredItemUpdater;
 use GildedRose\Updater\ItemUpdater;
 use GildedRose\Updater\NormalItemUpdater;
 use GildedRose\Updater\SulfurasUpdater;
@@ -29,6 +30,7 @@ final class GildedRose
             new SulfurasUpdater(),
             new AgedBrieUpdater(),
             new BackstagePassUpdater(),
+            new ConjuredItemUpdater(),
             new NormalItemUpdater(),
         ];
     }
@@ -39,6 +41,7 @@ final class GildedRose
             $this->updateItem($item);
         }
     }
+
     private function updateItem(Item $item): void
     {
         foreach ($this->updaters as $updater) {
